@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trilha IA</title>
+<meta name="description" content="4 aulas para aprender a construir e ganhar dinheiro com IA.">
+<meta name="theme-color" content="#E8E3FF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trilha IA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23181235'/%3E%3Ctext x='50' y='73' font-size='58' text-anchor='middle' fill='%23FF5E2B' font-family='sans-serif' font-weight='bold'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<style>
+  html,body,#root{height:100%;margin:0;background:#E8E3FF;}
+  #boot{display:grid;place-items:center;height:100%;font-family:system-ui,sans-serif;color:#5A5182;font-weight:600;}
+</style>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js" crossorigin></script>
+</head>
+<body>
+<div id="root"><div id="boot">Carregando a trilha...</div></div>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef } = React;
+
+
+/* ---------------------------------------------------------------
+   TRILHA IA  ::  app completo
+   Professor: Miguel  |  Aluno: 13 a 15 anos
+----------------------------------------------------------------*/
+
+const KEY = "trilhaIA:v2";
+
+const CORES = {
+  roxo: "#7B3FF2",
+  tangerina: "#FF5E2B",
+  ceu: "#3D6DFF",
+  menta: "#0FB98A",
+  sol: "#F5A623",
+};
+
+/* ------------------------ desafio dia 1 ------------------------ */
+
+const DESAFIO = {
+  titulo: "Duelo de prompts",
+  subtitulo: "Desafio de abertura, 20 minutos",
+  intro:
+    "Antes de qualquer teoria, vocês dois vão competir. Mesma tarefa, mesma IA, prompts diferentes. No fim fica claro na tela por que a forma de pedir muda tudo.",
+  tarefa:
+    "Tarefa do duelo: monte um plano para ganhar os primeiros 50 euros usando IA em 30 dias, para alguém de 14 anos que mora aqui.",
+  rodadas: [
+    {
+      titulo: "Rodada 1 · cada um por si",
+      minutos: 5,
+      passos: [
+        "Abram duas conversas separadas no ChatGPT",
+        "Cada um escreve o seu prompt para a mesma tarefa",
+        "Ninguém espia o do outro",
+        "Enviem e leiam as duas respostas",
+      ],
+    },
+    {
+      titulo: "Rodada 2 · o julgamento",
+      minutos: 5,
+      passos: [
+        "Coloquem as duas respostas lado a lado",
+        "Dê nota de 1 a 5 em cada critério: dá para executar hoje, serve para a minha realidade, tem passo a passo claro",
+        "Some os pontos e declare o vencedor",
+        "Pergunta chave: o que o prompt vencedor tinha que o outro não tinha?",
+      ],
+    },
+    {
+      titulo: "Rodada 3 · o prompt campeão",
+      minutos: 10,
+      passos: [
+        "Juntos, escrevam um terceiro prompt usando o melhor dos dois",
+        "Rodem e comparem com as duas primeiras respostas",
+        "Salvem esse prompt campeão no caderno do app",
+        "Escolham 1 ação do plano para fazer ainda esta semana",
+      ],
+    },
+  ],
+  fecho:
+    "Se a terceira resposta foi a melhor, a aula já está dada: a IA não ficou mais inteligente, você ficou.",
+  professor: {
+    objetivo:
+      "Ganhar o jovem nos primeiros 5 minutos. Ele precisa ver com os próprios olhos que o resultado depende dele.",
+    ritmo: ["5 min duelo", "5 min julgamento", "10 min prompt campeão"],
+    seTravar: [
+      "Escreva o seu prompt de propósito só razoável. A vitória apertada motiva mais que a goleada.",
+      "Se ele travar na primeira frase, mande escrever como se estivesse pedindo a um primo mais velho.",
+    ],
+    perguntas: [
+      "Qual resposta você seguiria de verdade?",
+      "O que faltou na sua para ela ganhar?",
+    ],
+  },
+};
+
+/* --------------------------- aulas --------------------------- */
+
+const AULAS = [
+  {
+    id: 1,
+    cor: "tangerina",
+    titulo: "A IA é sua funcionária",
+    subtitulo: "Falar com máquina é uma habilidade",
+    vocesabia: [
+      {
+        fato: "A palavra prompt vem do teatro. O ponto era a pessoa escondida que soprava a fala para o ator.",
+        porque: "É exatamente o seu papel aqui. A IA atua, você sopra o texto.",
+      },
+      {
+        fato: "A IA escreve pedaço por pedaço. Ela não pensa a frase inteira antes, escolhe o próximo pedaço mais provável e segue.",
+        porque: "Por isso o começo do seu pedido puxa o resto. Contexto no início muda a resposta toda.",
+      },
+      {
+        fato: "Quando a IA não sabe, ela inventa com a mesma cara de certeza de quando sabe.",
+        porque: "Nunca dá para medir confiança pelo tom. Fato importante se confere.",
+      },
+    ],
+    conceitos: [
+      {
+        titulo: "A IA não sabe. Ela prevê.",
+        texto:
+          "Ela leu uma montanha de textos e aprendeu padrões. Quando você pergunta, ela calcula qual é a próxima palavra mais provável. Por isso escreve muito bem, e às vezes inventa. Isso tem nome: alucinação.",
+        regra: "Se for um fato importante, confira. Sempre.",
+      },
+      {
+        titulo: "Prompt bom é briefing bom",
+        texto:
+          "Imagine contratar alguém e dizer só: faz aí. Vai sair qualquer coisa. Todo pedido forte tem 4 partes.",
+        lista: [
+          "Contexto: quem você é e qual a situação",
+          "Tarefa: o que você quer, com verbo claro",
+          "Formato: tamanho, tom, estrutura",
+          "Exemplo: mostre um modelo do que é bom",
+        ],
+        codigo:
+          "Tenho 14 anos e estudo à tarde.\nMonte meu plano de estudos da semana.\nFormato: tabela por dia, no máximo 2h por dia.\nExemplo de linha: Segunda | Matemática | 40min",
+      },
+      {
+        titulo: "A primeira resposta é rascunho",
+        texto:
+          "Amador aceita a primeira resposta. Profissional critica e pede de novo. Peça 3 versões, diga o que não presta, peça a versão 2. Quem sabe criticar vale mais que quem sabe pedir.",
+        regra: "Você é o diretor. A IA é a equipe.",
+      },
+    ],
+    pratica: {
+      titulo: "Monte um plano de estudos de verdade",
+      passos: [
+        "Abra o ChatGPT",
+        "Escreva um pedido com as 4 partes do briefing",
+        "Leia a resposta e aponte 2 coisas que não servem para a sua vida",
+        "Peça a versão 2 corrigindo essas 2 coisas",
+        "Compare a versão 1 e a 2 lado a lado",
+      ],
+      dica: "A distância entre a versão 1 e a versão 2 é exatamente o tamanho do seu valor no mercado.",
+    },
+    quiz: [
+      {
+        pergunta: "A IA te deu um dado com toda a confiança do mundo. O que você faz?",
+        opcoes: ["Copio e uso, ela é uma máquina", "Confiro a informação antes de usar", "Pergunto de novo com letra maiúscula"],
+        correta: 1,
+        explicacao: "Ela prevê palavras, não consulta a verdade. Fato importante sempre se confere.",
+      },
+      {
+        pergunta: "Qual pedido vai gerar o melhor resultado?",
+        opcoes: [
+          "Faz um texto sobre alimentação",
+          "Sou aluno do 9º ano, escreva um resumo de 10 linhas sobre alimentação saudável para apresentar na aula, em linguagem simples",
+          "Escreve bem sobre comida por favor",
+        ],
+        correta: 1,
+        explicacao: "Contexto, tarefa, formato e tom. Quanto mais claro o briefing, menos retrabalho.",
+      },
+      {
+        pergunta: "O que significa iterar?",
+        opcoes: ["Repetir a mesma pergunta", "Melhorar em rodadas, dando feedback a cada volta", "Abrir outra IA"],
+        correta: 1,
+        explicacao: "Cada rodada de crítica aproxima o resultado do que você imaginou.",
+      },
+      {
+        pergunta: "Qual é o seu papel nessa história?",
+        opcoes: ["Digitador", "Diretor que decide o que presta", "Espectador"],
+        correta: 1,
+        explicacao: "A ferramenta produz. Você decide. Critério é o que ninguém copia de você.",
+      },
+    ],
+    missao: {
+      titulo: "Resolva 3 problemas reais",
+      itens: [
+        "Escolha 3 problemas chatos da sua semana",
+        "Resolva cada um usando o briefing de 4 partes",
+        "Em cada um, peça uma versão 2 depois de criticar",
+        "Anote o que mudou da versão 1 para a 2",
+      ],
+      entrega: "Traga os 3 casos anotados na próxima aula.",
+    },
+    professor: {
+      objetivo: "Tirar o medo e o encantamento. A IA vira ferramenta, não mágica.",
+      ritmo: ["15 min conceito", "30 min prática no ChatGPT", "10 min quiz", "Missão em casa"],
+      seTravar: [
+        "Se ele não souber que problema escolher, use algo da rotina dele: treino, prova, jogo, aniversário.",
+        "Se aceitar a primeira resposta, force: o que aqui não serve para você?",
+      ],
+      perguntas: ["O que a IA errou hoje?", "Se você fosse pagar alguém por esse resultado, pagaria quanto?"],
+    },
+  },
+  {
+    id: 2,
+    cor: "ceu",
+    titulo: "Do zero ao site no ar",
+    subtitulo: "Lovable e o poder de publicar",
+    vocesabia: [
+      {
+        fato: "O primeiro site do mundo foi publicado em 1991 e continua no ar. É só texto e links, sem uma única imagem.",
+        porque: "Site bom nunca foi o mais enfeitado. É o que explica rápido e leva a pessoa para a ação.",
+      },
+      {
+        fato: "Hoje a maior parte das visitas a qualquer site chega pelo celular, não pelo computador.",
+        porque: "Se ficou bonito no computador e quebrado no telemóvel, o trabalho está pela metade.",
+      },
+      {
+        fato: "Domínio não se compra para sempre. Você aluga por ano e renova.",
+        porque: "É a primeira conta fixa do seu cliente. Combine quem paga isso antes de fechar o serviço.",
+      },
+    ],
+    conceitos: [
+      {
+        titulo: "Todo site é a mesma receita",
+        texto:
+          "Parece complicado de fora, mas são quatro peças. O Lovable cuida de quase todas. Sobra para você a parte que a máquina não faz: a ideia e o gosto.",
+        lista: [
+          "Conteúdo: o que o site fala",
+          "Interface: como ele aparece",
+          "Hospedagem: onde ele mora",
+          "Domínio: o endereço que as pessoas digitam",
+        ],
+      },
+      {
+        titulo: "Vibecoding é dirigir a obra",
+        texto:
+          "Você descreve, a IA levanta a parede, você olha e manda ajustar. Não é preguiça, é uma função nova. O pedreiro que sabe o que é uma casa bonita vale mais que o que só assenta tijolo.",
+        regra: "O valor está no critério, não na digitação.",
+      },
+      {
+        titulo: "Cinco segundos para convencer",
+        texto:
+          "Quem abre o site responde 3 perguntas quase instantaneamente. Se não responder, fecha e vai embora.",
+        lista: ["O que é isto?", "É para mim?", "O que eu faço agora?"],
+        regra: "A terceira pergunta é o botão. Só um botão principal por página.",
+      },
+    ],
+    pratica: {
+      titulo: "Publique a página de um negócio do seu bairro",
+      passos: [
+        "Escolha um negócio real perto de você: pizzaria, barbearia, loja",
+        "Responda as 3 perguntas no papel antes de tocar no computador",
+        "Descreva o site no Lovable: para quem é, o que oferece, qual é o botão",
+        "Publique e abra o link no celular",
+        "Peça 3 ajustes específicos, um de cada vez",
+      ],
+      dica: "Teste no celular primeiro. É lá que quase todo mundo vai ver.",
+    },
+    quiz: [
+      {
+        pergunta: "Antes de pedir o site para a IA, o que vem primeiro?",
+        opcoes: ["Escolher as cores", "Responder para quem é e qual é a ação principal", "Comprar o domínio"],
+        correta: 1,
+        explicacao: "Site bonito sem objetivo é enfeite. A decisão vem antes do desenho.",
+      },
+      {
+        pergunta: "Quantos botões principais uma página deve ter?",
+        opcoes: ["Um", "Quantos couberem", "Nenhum, o cliente que procure"],
+        correta: 0,
+        explicacao: "Duas opções iguais confundem. Um caminho claro converte.",
+      },
+      {
+        pergunta: "O que significa vibecoding?",
+        opcoes: [
+          "Programar ouvindo música",
+          "Descrever o que quer, a IA escreve o código e você testa e corrige",
+          "Copiar sites prontos",
+        ],
+        correta: 1,
+        explicacao: "Você continua responsável pelo resultado. Só mudou quem digita.",
+      },
+      {
+        pergunta: "Onde testar o site antes de mostrar ao cliente?",
+        opcoes: ["No computador, é maior", "No celular", "Não precisa testar"],
+        correta: 1,
+        explicacao: "A maioria dos visitantes chega pelo celular. Se quebra lá, quebrou tudo.",
+      },
+    ],
+    missao: {
+      titulo: "Versão 2 com crítica de gente de verdade",
+      itens: [
+        "Mostre a página para 3 pessoas diferentes",
+        "Peça a cada uma: o que você entendeu em 5 segundos?",
+        "Anote 1 crítica de cada",
+        "Faça a versão 2 corrigindo as 3 críticas",
+      ],
+      entrega: "Traga o link e a lista do que você mudou.",
+    },
+    professor: {
+      objetivo: "Provar que ele consegue colocar algo no ar hoje. A sensação de publicar muda a cabeça.",
+      ritmo: ["10 min conceito", "40 min construindo", "10 min quiz", "Missão em casa"],
+      seTravar: [
+        "Se ficar preso na estética, lembre: primeiro funciona, depois fica bonito.",
+        "Se pedir tudo de uma vez e quebrar, mostre o método: uma mudança por pedido.",
+      ],
+      perguntas: ["Se o dono da pizzaria visse isto, ele pagaria?", "O que ainda falta para ficar profissional?"],
+    },
+  },
+  {
+    id: 3,
+    cor: "menta",
+    titulo: "Claude Code e o poder de verdade",
+    subtitulo: "Sair do chat e entrar na máquina",
+    vocesabia: [
+      {
+        fato: "Bug virou sinônimo de erro depois que uma mariposa presa num computador em 1947 foi colada no caderno da equipe, com a anotação: primeiro caso real de bug encontrado.",
+        porque: "Erro faz parte do ofício desde o primeiro dia. Ninguém programa sem quebrar coisa.",
+      },
+      {
+        fato: "O terminal é mais antigo que o mouse e continua sendo o jeito mais direto de mandar um computador trabalhar.",
+        porque: "Aquela tela preta assusta por 10 minutos e depois vira o seu atalho preferido.",
+      },
+      {
+        fato: "Quem programa passa mais tempo lendo e consertando código do que escrevendo código novo.",
+        porque: "Ler erro com calma não é o obstáculo do trabalho. É o trabalho.",
+      },
+    ],
+    conceitos: [
+      {
+        titulo: "Chat dá conselho. Claude Code trabalha.",
+        texto:
+          "No chat a IA te entrega um texto e você copia. No Claude Code ela abre os arquivos do seu projeto, cria, edita, roda e corrige. É a diferença entre pedir opinião e ter um ajudante dentro do computador.",
+        regra: "Aqui você deixa de ser usuário e vira construtor.",
+      },
+      {
+        titulo: "A pasta é o mundo do projeto",
+        texto:
+          "Todo projeto vive numa pasta. O terminal é só uma janela para andar entre elas. Três comandos resolvem o começo.",
+        lista: ["Criar a pasta do projeto", "Entrar nela", "Chamar o Claude Code ali dentro"],
+        codigo: "mkdir meu-projeto\ncd meu-projeto\nclaude",
+      },
+      {
+        titulo: "Erro é informação, não fracasso",
+        texto:
+          "Aquela mensagem vermelha assusta, mas é o computador dizendo exatamente o que faltou. Copie, cole e pergunte: o que significa isto e como eu corrijo? Quem lê erro sem medo aprende rápido demais.",
+        regra: "Peça uma mudança por vez. Pedido gigante quebra tudo junto.",
+      },
+    ],
+    pratica: {
+      titulo: "Construa sua primeira ferramenta",
+      passos: [
+        "Crie a pasta do projeto e abra o Claude Code nela",
+        "Peça em uma frase clara: um quiz sobre um assunto que você ama",
+        "Rode e teste no navegador",
+        "Peça 3 melhorias, uma de cada vez",
+        "Quebre de propósito e mande consertar, só para perder o medo",
+      ],
+      dica: "Guarde o projeto. Daqui a 3 meses ele vai ser a prova de que você começou.",
+    },
+    quiz: [
+      {
+        pergunta: "Qual a diferença principal do Claude Code para o chat comum?",
+        opcoes: ["É mais rápido", "Ele mexe direto nos arquivos do projeto", "Tem mais cores"],
+        correta: 1,
+        explicacao: "Ele lê, escreve e roda o código no computador. Não é só conversa.",
+      },
+      {
+        pergunta: "Apareceu um erro vermelho na tela. E agora?",
+        opcoes: ["Fecho tudo e começo de novo", "Leio, copio e peço explicação e correção", "Ignoro e continuo"],
+        correta: 1,
+        explicacao: "O erro é a pista. Recomeçar do zero joga fora o aprendizado.",
+      },
+      {
+        pergunta: "Qual o melhor jeito de pedir uma mudança?",
+        opcoes: ["Tudo de uma vez para economizar tempo", "Uma coisa específica por vez", "Pedir e não testar"],
+        correta: 1,
+        explicacao: "Mudança pequena é fácil de testar e fácil de desfazer quando quebra.",
+      },
+      {
+        pergunta: "Para que serve a pasta do projeto?",
+        opcoes: ["Deixar o computador organizado", "É onde o projeto inteiro vive e onde a IA trabalha", "Não serve para nada"],
+        correta: 1,
+        explicacao: "Sem saber onde o projeto está, você não roda nem mostra para ninguém.",
+      },
+    ],
+    missao: {
+      titulo: "Uma ferramenta que resolve um problema seu",
+      itens: [
+        "Escolha um problema real da sua casa ou da escola",
+        "Construa a ferramenta mais simples que resolve isso",
+        "Faça funcionar do começo ao fim",
+        "Anote 1 erro que você consertou sozinho",
+      ],
+      entrega: "Demonstre funcionando e conte a história do erro.",
+    },
+    professor: {
+      objetivo: "Autonomia. Ele precisa sentir que consegue destravar sozinho.",
+      ritmo: ["15 min conceito e terminal", "40 min construindo", "10 min quiz", "Missão em casa"],
+      seTravar: [
+        "Resista a consertar por ele. Pergunte: o que a mensagem está dizendo?",
+        "Se o projeto for ambicioso demais, corte pela metade. Entregar pequeno funcionando vale mais.",
+      ],
+      perguntas: ["O que você faria se eu não estivesse aqui?", "Qual foi o erro mais difícil de hoje?"],
+      nota:
+        "Conta e instalação ficam com você. O Claude Code é para maiores de 18 anos, então a sessão roda na sua conta e com você presente. O ChatGPT nessa idade pede autorização dos pais. Combine com a família antes da aula 1.",
+    },
+  },
+  {
+    id: 4,
+    cor: "sol",
+    titulo: "Virar dinheiro e virar carreira",
+    subtitulo: "O que as pessoas realmente pagam",
+    vocesabia: [
+      {
+        fato: "Proposta e recibo não são invenção moderna. Existem tábuas de argila da Mesopotâmia com registros de entregas e dívidas, escritas há milhares de anos.",
+        porque: "Combinado escrito é a tecnologia mais antiga que existe para não brigar depois.",
+      },
+      {
+        fato: "Trabalhar por conta própria tem registro legal. Em Portugal e no Brasil existe forma oficial de emitir recibo sendo jovem, com apoio de um responsável.",
+        porque: "Dá para ser profissional de verdade cedo. Só precisa fazer certo.",
+      },
+      {
+        fato: "Quase todo negócio pequeno perto de você não tem site, não tem sistema e anota tudo no papel.",
+        porque: "O seu mercado não está no futuro nem em outro país. Está a 200 metros da sua casa.",
+      },
+    ],
+    conceitos: [
+      {
+        titulo: "Ninguém paga por IA",
+        texto:
+          "Pagam por problema resolvido. O dono do restaurante não quer um site, quer mais pedidos. O salão não quer um sistema, quer parar de anotar horário num caderno e perder cliente.",
+        regra: "Fale do problema da pessoa, nunca da ferramenta que você usa.",
+      },
+      {
+        titulo: "O primeiro cliente já te conhece",
+        texto:
+          "Ele não vem da internet. Vem da família, do vizinho, da igreja, da escola. Faça o primeiro trabalho muito bem por pouco ou de graça, em troca de um depoimento e da permissão de mostrar. Isso vira portfólio, e portfólio vira preço.",
+        regra: "De graça uma vez. Barato nunca vira caro sozinho.",
+      },
+      {
+        titulo: "Combinado escrito evita briga",
+        texto: "Antes de começar, escreva quatro linhas e mande o cliente aprovar.",
+        lista: ["O que entra e o que não entra", "Prazo de entrega", "Preço total", "50% na entrada para começar"],
+        regra: "Sem entrada, sem começo. Isso protege o seu tempo.",
+      },
+      {
+        titulo: "Carreiras que já existem hoje",
+        texto:
+          "Estas não são profissões do futuro. São vagas e clientes de agora, e a maioria dos adultos ainda nem percebeu.",
+        lista: [
+          "Freelancer de sites e sistemas para negócios locais",
+          "Automações que economizam horas de trabalho",
+          "Criação de conteúdo com IA",
+          "Produto próprio vendido por assinatura",
+          "A pessoa de IA dentro de uma empresa",
+        ],
+        regra: "A habilidade que vale em todas: resolver sozinho e entregar.",
+      },
+    ],
+    pratica: {
+      titulo: "Sua primeira proposta",
+      passos: [
+        "Escolha um negócio real da sua cidade",
+        "Descubra um problema que ele tem hoje",
+        "Escreva 5 linhas: problema, o que você entrega, prazo, preço, próximo passo",
+        "Leia em voz alta e corte tudo que for enfeite",
+        "Teste a proposta comigo antes de enviar",
+      ],
+      dica: "Proposta boa cabe numa mensagem de WhatsApp e não usa nenhuma palavra técnica.",
+    },
+    quiz: [
+      {
+        pergunta: "O que você vende de verdade?",
+        opcoes: ["Que você sabe usar IA", "Um problema do cliente resolvido", "Horas na frente do computador"],
+        correta: 1,
+        explicacao: "Ferramenta é assunto seu. Resultado é assunto dele.",
+      },
+      {
+        pergunta: "De onde costuma vir o primeiro cliente?",
+        opcoes: ["De anúncio pago", "De quem já te conhece", "De sorte"],
+        correta: 1,
+        explicacao: "Confiança é o atalho. Você já tem uma rede, só nunca olhou para ela assim.",
+      },
+      {
+        pergunta: "Por que pedir 50% na entrada?",
+        opcoes: ["Para parecer profissional", "Porque compromete o cliente e protege o seu tempo", "Porque todo mundo faz"],
+        correta: 1,
+        explicacao: "Quem paga entrada participa. Quem não paga some no meio do projeto.",
+      },
+      {
+        pergunta: "Qual habilidade vale mais em todas essas carreiras?",
+        opcoes: ["Decorar comandos", "Resolver sozinho e entregar", "Ter o computador mais caro"],
+        correta: 1,
+        explicacao: "Ferramenta muda todo ano. Autonomia não sai de moda.",
+      },
+    ],
+    missao: {
+      titulo: "Entregue algo real para uma pessoa real",
+      itens: [
+        "Escolha alguém que você conhece e que tem um negócio",
+        "Ofereça resolver um problema específico",
+        "Entregue no prazo que você prometeu",
+        "Peça um depoimento sincero, mesmo que tenha crítica",
+      ],
+      entrega: "Traga a conversa e o que a pessoa achou.",
+    },
+    professor: {
+      objetivo: "Transformar habilidade em valor. Ele precisa ver dinheiro como consequência, não como sorte.",
+      ritmo: ["20 min conceito", "25 min escrevendo a proposta", "10 min quiz", "Missão em casa"],
+      seTravar: [
+        "Se tiver vergonha de cobrar, calculem juntos quanto o cliente ganha com aquilo.",
+        "Se quiser cobrar caro logo no primeiro, explique a troca: preço baixo agora, portfólio e depoimento depois.",
+      ],
+      perguntas: ["Quanto vale uma hora do seu tempo?", "Se der errado com o cliente, o que você faz?"],
+    },
+  },
+];
+
+/* ------------------------- glossário ------------------------- */
+
+const GLOSSARIO = [
+  { t: "IA", d: "Programa que aprendeu padrões a partir de muitos exemplos e usa isso para produzir respostas novas." },
+  { t: "Modelo de linguagem", d: "O tipo de IA que trabalha com texto. É o motor por trás do ChatGPT e do Claude." },
+  { t: "Prompt", d: "O pedido que você escreve para a IA. Quanto melhor o pedido, melhor a entrega." },
+  { t: "Token", d: "Pedacinho de palavra. A IA lê e escreve contando tokens, não letras." },
+  { t: "Alucinação", d: "Quando a IA inventa uma informação e apresenta como verdade. Acontece, e por isso se confere." },
+  { t: "Iterar", d: "Melhorar em rodadas. Pedir, criticar, pedir de novo." },
+  { t: "Contexto", d: "Tudo que a IA tem na frente dela naquela conversa. É a memória de trabalho dela." },
+  { t: "Vibecoding", d: "Construir software descrevendo o que você quer enquanto a IA escreve o código. Você testa, critica e decide." },
+  { t: "Front", d: "A parte do sistema que a pessoa vê e clica." },
+  { t: "Back", d: "A parte de trás, onde ficam os dados e as regras." },
+  { t: "Deploy", d: "Colocar o projeto no ar para outras pessoas acessarem." },
+  { t: "Hospedagem", d: "O lugar onde o site fica guardado e ligado 24 horas." },
+  { t: "Domínio", d: "O endereço do site. Alugado por ano, não comprado para sempre." },
+  { t: "Terminal", d: "Janela onde você digita comandos direto para o computador." },
+  { t: "Pasta do projeto", d: "Onde todos os arquivos daquele projeto vivem juntos." },
+  { t: "Bug", d: "Erro no programa. Faz parte, todo mundo tem." },
+  { t: "Debug", d: "O trabalho de encontrar e consertar o erro." },
+  { t: "Git", d: "Sistema que guarda o histórico do projeto e deixa voltar atrás quando você quebra algo." },
+  { t: "API", d: "Porta de entrada de um sistema para outro sistema conversar com ele." },
+  { t: "SaaS", d: "Software vendido por assinatura mensal em vez de venda única." },
+  { t: "MVP", d: "A menor versão do produto que já resolve o problema e pode ser mostrada." },
+  { t: "Portfólio", d: "A coleção do que você já fez. É o que substitui diploma no começo." },
+  { t: "Escopo", d: "O que está combinado que entra no trabalho. Escrever isso evita briga." },
+  { t: "Freelancer", d: "Quem trabalha por projeto, para vários clientes, sem carteira assinada." },
+];
+
+/* --------------------------- estilos --------------------------- */
+
+const CSS = `
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap');
+
+.tia-root{
+  --paper:#E8E3FF; --ink:#181235; --ink-soft:#5A5182; --card:#FFFFFF;
+  --roxo:#7B3FF2; --tangerina:#FF5E2B; --ceu:#3D6DFF; --menta:#0FB98A; --sol:#F5A623; --lock:#B7AFD6;
+  min-height:100%; background-color:var(--paper);
+  background-image:radial-gradient(rgba(24,18,53,.10) 1.4px, transparent 1.4px);
+  background-size:22px 22px; color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif; padding-bottom:110px;
+}
+.tia-root *{box-sizing:border-box;}
+.tia-wrap{max-width:540px;margin:0 auto;padding:0 18px;}
+.tia-display{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.02;}
+
+.tia-top{position:sticky;top:0;z-index:20;background:var(--paper);padding:13px 0 10px;border-bottom:3px solid var(--ink);}
+.tia-toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.tia-brand{font-size:18px;}
+.tia-brand span{display:block;font-family:'Inter';font-weight:600;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);}
+.tia-xp{display:flex;align-items:center;gap:6px;background:var(--sol);border:3px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:700;font-size:13.5px;box-shadow:0 3px 0 var(--ink);}
+.tia-bar{height:11px;background:#fff;border:3px solid var(--ink);border-radius:999px;margin-top:10px;overflow:hidden;}
+.tia-bar i{display:block;height:100%;background:var(--menta);transition:width .5s ease;}
+
+.tia-node{display:flex;align-items:center;gap:14px;background:transparent;border:0;padding:0;cursor:pointer;text-align:left;width:100%;font-family:inherit;color:inherit;}
+.tia-node:disabled{cursor:not-allowed;}
+.tia-disc{flex:0 0 auto;width:74px;height:74px;border-radius:26px;border:3px solid var(--ink);display:grid;place-items:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:29px;color:#fff;box-shadow:0 6px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease;}
+.tia-node:not(:disabled):active .tia-disc{transform:translateY(6px);box-shadow:0 0 0 var(--ink);}
+.tia-node:disabled .tia-disc{background:var(--lock);box-shadow:0 6px 0 rgba(24,18,53,.35);border-color:rgba(24,18,53,.45);}
+.tia-nodeinfo h3{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px;line-height:1.1;}
+.tia-nodeinfo p{margin:3px 0 0;font-size:13px;color:var(--ink-soft);font-weight:500;}
+.tia-node:disabled .tia-nodeinfo h3,.tia-node:disabled .tia-nodeinfo p{color:var(--lock);}
+.tia-link{width:5px;height:32px;margin:6px 0 6px 36px;border-radius:99px;background:repeating-linear-gradient(var(--ink) 0 7px,transparent 7px 13px);opacity:.45;}
+
+.tia-card{background:var(--card);border:3px solid var(--ink);border-radius:24px;box-shadow:0 7px 0 var(--ink);padding:20px;}
+.tia-eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px;}
+.tia-h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;line-height:1.06;margin:0 0 12px;}
+.tia-p{font-size:16px;line-height:1.55;margin:0;}
+.tia-list{margin:14px 0 0;padding:0;list-style:none;}
+.tia-list li{position:relative;padding-left:26px;margin-bottom:9px;font-size:15px;line-height:1.45;font-weight:500;}
+.tia-list li:before{content:"";position:absolute;left:0;top:7px;width:11px;height:11px;border:3px solid var(--ink);border-radius:4px;background:var(--sol);}
+.tia-regra{margin-top:16px;border-left:6px solid var(--ink);background:#F4F1FF;padding:11px 13px;border-radius:0 12px 12px 0;font-weight:700;font-size:14.5px;line-height:1.4;}
+.tia-code{margin-top:14px;background:var(--ink);color:#EDE7FF;border-radius:14px;padding:13px 15px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.7;white-space:pre-wrap;overflow-x:auto;}
+
+.tia-sabia{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px 17px;margin-bottom:14px;box-shadow:0 6px 0 var(--ink);position:relative;}
+.tia-sabia .marca{position:absolute;top:-14px;left:14px;background:var(--roxo);color:#fff;border:3px solid var(--ink);border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 11px;}
+.tia-sabia p{margin:8px 0 0;font-size:15.5px;line-height:1.5;font-weight:600;}
+.tia-sabia small{display:block;margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--ink-soft);font-weight:500;}
+
+.tia-btn{display:block;width:100%;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:17px;color:#fff;background:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:15px;box-shadow:0 6px 0 rgba(24,18,53,.4);cursor:pointer;transition:transform .12s ease,box-shadow .12s ease;}
+.tia-btn:active{transform:translateY(6px);box-shadow:0 0 0 rgba(24,18,53,.4);}
+.tia-btn:disabled{opacity:.4;cursor:not-allowed;}
+.tia-btn-sm{font-size:13.5px;padding:9px 15px;width:auto;border-radius:14px;box-shadow:0 4px 0 var(--ink);background:#fff;color:var(--ink);}
+
+.tia-opt{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:14px 16px;margin-bottom:11px;font-family:'Inter',sans-serif;font-weight:600;font-size:15px;line-height:1.4;color:var(--ink);cursor:pointer;box-shadow:0 5px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease;}
+.tia-opt:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink);}
+.tia-opt.ok{background:var(--menta);color:#fff;}
+.tia-opt.no{background:#FF4D67;color:#fff;}
+.tia-opt.dim{opacity:.5;}
+.tia-feedback{margin-top:6px;border:3px solid var(--ink);border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.45;font-weight:500;background:#F4F1FF;}
+.tia-feedback b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;margin-bottom:4px;}
+
+.tia-check{display:flex;gap:12px;align-items:flex-start;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:13px 15px;margin-bottom:10px;cursor:pointer;font-size:15px;font-weight:500;line-height:1.4;box-shadow:0 4px 0 var(--ink);text-align:left;width:100%;color:var(--ink);font-family:inherit;}
+.tia-box{flex:0 0 auto;width:24px;height:24px;border:3px solid var(--ink);border-radius:8px;display:grid;place-items:center;background:#fff;font-size:14px;color:#fff;}
+.tia-box.on{background:var(--menta);}
+.tia-steps{display:flex;gap:4px;margin-top:11px;}
+.tia-steps i{flex:1;height:7px;border-radius:99px;background:rgba(24,18,53,.18);}
+.tia-steps i.on{background:var(--menta);}
+.tia-pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:3px solid var(--ink);border-radius:999px;padding:4px 11px;background:#fff;}
+.tia-back{background:none;border:0;font-family:inherit;font-weight:700;font-size:14px;color:var(--ink-soft);cursor:pointer;padding:6px 0;}
+
+.tia-timer{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;border-radius:18px;padding:14px 16px;margin-top:16px;}
+.tia-timer .rel{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:500;letter-spacing:.02em;}
+.tia-timer.fim .rel{color:#FF8B6B;}
+.tia-timer button{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:13px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:8px 13px;cursor:pointer;margin-left:7px;}
+
+.tia-input{width:100%;font-family:'Inter',sans-serif;font-size:16px;font-weight:600;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:16px;padding:14px 15px;box-shadow:0 5px 0 var(--ink);}
+.tia-area{width:100%;min-height:150px;font-family:'Inter',sans-serif;font-size:15px;line-height:1.5;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:16px;padding:14px 15px;resize:vertical;}
+
+.tia-glos{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:13px 15px;margin-bottom:10px;box-shadow:0 4px 0 var(--ink);}
+.tia-glos h4{margin:0 0 4px;font-family:'Bricolage Grotesque',sans-serif;font-size:16.5px;}
+.tia-glos p{margin:0;font-size:14px;line-height:1.45;color:var(--ink-soft);font-weight:500;}
+
+.tia-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:3px solid var(--ink);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));}
+.tia-nav button{flex:1;background:none;border:0;font-family:'Inter',sans-serif;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);cursor:pointer;padding:6px 2px;border-radius:12px;}
+.tia-nav button .ic{display:block;font-size:19px;margin-bottom:2px;}
+.tia-nav button.on{color:var(--ink);background:#F0ECFF;}
+
+.tia-cert{background:#fff;border:5px double var(--ink);border-radius:22px;padding:26px 22px;text-align:center;}
+.tia-cert .selo{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--ink);background:var(--sol);display:grid;place-items:center;font-size:30px;}
+.tia-prof h4{font-family:'Bricolage Grotesque',sans-serif;font-size:15px;margin:18px 0 7px;text-transform:uppercase;letter-spacing:.08em;}
+.tia-prof h4:first-child{margin-top:0;}
+.tia-prof ul{margin:0;padding-left:20px;}
+.tia-prof li{font-size:14.5px;line-height:1.5;margin-bottom:6px;}
+.tia-root :focus-visible{outline:3px solid var(--ceu);outline-offset:3px;}
+
+@media (prefers-reduced-motion: reduce){ .tia-root *{transition:none !important;animation:none !important;} }
+@media print{ .tia-nav,.tia-top,.tia-back,.tia-btn{display:none !important;} .tia-root{background:#fff;padding:0;} }
+`;
+
+/* --------------------------- peças --------------------------- */
+
+function Cronometro({ minutos }) {
+  const [seg, setSeg] = useState(minutos * 60);
+  const [rodando, setRodando] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!rodando) return;
+    ref.current = setInterval(() => {
+      setSeg((s) => {
+        if (s <= 1) {
+          clearInterval(ref.current);
+          setRodando(false);
+          return 0;
+        }
+        return s - 1;
+      });
+    }, 1000);
+    return () => clearInterval(ref.current);
+  }, [rodando]);
+
+  const m = String(Math.floor(seg / 60)).padStart(2, "0");
+  const s = String(seg % 60).padStart(2, "0");
+
+  return (
+    <div className={"tia-timer" + (seg === 0 ? " fim" : "")}>
+      <span className="rel">{seg === 0 ? "tempo!" : `${m}:${s}`}</span>
+      <span>
+        <button onClick={() => setRodando(!rodando)}>{rodando ? "Pausar" : "Começar"}</button>
+        <button
+          onClick={() => {
+            setRodando(false);
+            setSeg(minutos * 60);
+          }}
+        >
+          Zerar
+        </button>
+      </span>
+    </div>
+  );
+}
+
+function Header({ xp, nivel, pct, onProf, prof, nome }) {
+  return (
+    <div className="tia-top">
+      <div className="tia-wrap">
+        <div className="tia-toprow">
+          <div className="tia-display tia-brand">
+            TRILHA IA
+            <span>{nome ? `${nome} · nível ${nivel}` : `Construtor nível ${nivel}`}</span>
+          </div>
+          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            <button className="tia-btn tia-btn-sm" onClick={onProf}>
+              {prof ? "Aluno" : "Professor"}
+            </button>
+            <div className="tia-xp">{xp} XP</div>
+          </div>
+        </div>
+        <div className="tia-bar">
+          <i style={{ width: pct + "%" }} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Nav({ aba, setAba }) {
+  const itens = [
+    ["trilha", "🗺️", "Trilha"],
+    ["glossario", "📖", "Glossário"],
+    ["caderno", "✏️", "Caderno"],
+  ];
+  return (
+    <nav className="tia-nav">
+      {itens.map(([id, ic, txt]) => (
+        <button key={id} className={aba === id ? "on" : ""} onClick={() => setAba(id)}>
+          <span className="ic">{ic}</span>
+          {txt}
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+/* --------------------------- app --------------------------- */
+
+function TrilhaIA() {
+  const [prog, setProg] = useState(null);
+  const [aba, setAba] = useState("trilha");
+  const [tela, setTela] = useState(null); // {tipo:'aula'|'desafio'|'certificado', id}
+  const [passo, setPasso] = useState(0);
+  const [profMode, setProfMode] = useState(false);
+  const [resp, setResp] = useState(null);
+  const [acertos, setAcertos] = useState(0);
+  const [nomeTmp, setNomeTmp] = useState("");
+
+  useEffect(() => {
+    let p = { nome: "", xp: 0, feitas: [], desafio: false, missoes: {}, notas: {} };
+    try {
+      const r = localStorage.getItem(KEY);
+      if (r) p = { ...p, ...JSON.parse(r) };
+    } catch (e) {
+      /* primeira vez */
+    }
+    setProg(p);
+  }, []);
+
+  const salvar = (novo) => {
+    setProg(novo);
+    try {
+      localStorage.setItem(KEY, JSON.stringify(novo));
+    } catch (e) {
+      /* segue sem salvar */
+    }
+  };
+
+  if (!prog) {
+    return (
+      <div className="tia-root">
+        <style>{CSS}</style>
+        <div className="tia-wrap" style={{ paddingTop: 90, textAlign: "center" }}>
+          <p className="tia-display" style={{ fontSize: 22 }}>
+            Carregando a trilha...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------- onboarding ---------- */
+  if (!prog.nome) {
+    return (
+      <div className="tia-root">
+        <style>{CSS}</style>
+        <div className="tia-wrap" style={{ paddingTop: 60 }}>
+          <div className="tia-card" style={{ background: "#181235", color: "#fff" }}>
+            <p className="tia-eyebrow" style={{ color: "#B7AFD6" }}>Trilha IA</p>
+            <h1 className="tia-h1" style={{ color: "#fff", fontSize: 31 }}>
+              Em 4 aulas você vai entregar algo real para um cliente real.
+            </h1>
+            <p className="tia-p" style={{ color: "#CFC7F0", fontSize: 15 }}>
+              Antes disso, um duelo. Depois, ferramentas de gente grande.
+            </p>
+          </div>
+          <p className="tia-eyebrow" style={{ marginTop: 26 }}>Como você quer ser chamado</p>
+          <input
+            className="tia-input"
+            value={nomeTmp}
+            maxLength={22}
+            placeholder="Seu primeiro nome"
+            onChange={(e) => setNomeTmp(e.target.value)}
+          />
+          <button
+            className="tia-btn"
+            style={{ marginTop: 18, background: CORES.roxo }}
+            disabled={!nomeTmp.trim()}
+            onClick={() => salvar({ ...prog, nome: nomeTmp.trim() })}
+          >
+            Bora começar
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const nivel = Math.floor(prog.xp / 150) + 1;
+  const totalEtapas = AULAS.length + 1;
+  const pct = Math.round(((prog.feitas.length + (prog.desafio ? 1 : 0)) / totalEtapas) * 100);
+  const tudoFeito = prog.feitas.length === AULAS.length;
+
+  const toggleMissao = (id) => {
+    const m = { ...prog.missoes };
+    const nova = !m[id];
+    m[id] = nova;
+    salvar({ ...prog, missoes: m, xp: Math.max(0, prog.xp + (nova ? 40 : -40)) });
+  };
+
+  const setNota = (k, v) => salvar({ ...prog, notas: { ...prog.notas, [k]: v } });
+
+  const sair = () => {
+    setTela(null);
+    setPasso(0);
+    setResp(null);
+    setAcertos(0);
+  };
+
+  /* ---------- desafio dia 1 ---------- */
+  if (tela && tela.tipo === "desafio") {
+    if (profMode) {
+      const pr = DESAFIO.professor;
+      return (
+        <div className="tia-root">
+          <style>{CSS}</style>
+          <Header xp={prog.xp} nivel={nivel} pct={pct} prof nome={prog.nome} onProf={() => setProfMode(false)} />
+          <div className="tia-wrap" style={{ paddingTop: 16 }}>
+            <button className="tia-back" onClick={sair}>← Voltar</button>
+            <div className="tia-card tia-prof" style={{ marginTop: 10 }}>
+              <span className="tia-pill" style={{ background: CORES.roxo, color: "#fff" }}>Dia 1</span>
+              <h2 className="tia-h1" style={{ marginTop: 12 }}>{DESAFIO.titulo}</h2>
+              <h4>Objetivo</h4>
+              <p className="tia-p" style={{ fontSize: 15 }}>{pr.objetivo}</p>
+              <h4>Ritmo</h4>
+              <ul>{pr.ritmo.map((r, i) => <li key={i}>{r}</li>)}</ul>
+              <h4>Se ele travar</h4>
+              <ul>{pr.seTravar.map((r, i) => <li key={i}>{r}</li>)}</ul>
+              <h4>Perguntas para provocar</h4>
+              <ul>{pr.perguntas.map((r, i) => <li key={i}>{r}</li>)}</ul>
+            </div>
+          </div>
+          <Nav aba={aba} setAba={(a) => { sair(); setAba(a); }} />
+        </div>
+      );
+    }
+
+    const telas = [{ tipo: "intro" }, ...DESAFIO.rodadas.map((r) => ({ tipo: "rodada", dado: r })), { tipo: "fecho" }];
+    const t = telas[passo];
+    const ultimo = passo === telas.length - 1;
+
+    return (
+      <div className="tia-root">
+        <style>{CSS}</style>
+        <Header xp={prog.xp} nivel={nivel} pct={pct} prof={false} nome={prog.nome} onProf={() => setProfMode(true)} />
+        <div className="tia-wrap" style={{ paddingTop: 14 }}>
+          <button className="tia-back" onClick={sair}>← Sair do desafio</button>
+          <div className="tia-steps" style={{ marginBottom: 18 }}>
+            {telas.map((_, i) => <i key={i} className={i <= passo ? "on" : ""} />)}
+          </div>
+
+          {t.tipo === "intro" && (
+            <>
+              <div className="tia-card" style={{ borderTop: `12px solid ${CORES.roxo}` }}>
+                <p className="tia-eyebrow">Dia 1 · antes de qualquer teoria</p>
+                <h2 className="tia-h1">{DESAFIO.titulo}</h2>
+                <p className="tia-p">{DESAFIO.intro}</p>
+                <div className="tia-regra">{DESAFIO.tarefa}</div>
+              </div>
+              <button className="tia-btn" style={{ marginTop: 20, background: CORES.roxo }} onClick={() => setPasso(passo + 1)}>
+                Aceito o duelo
+              </button>
+            </>
+          )}
+
+          {t.tipo === "rodada" && (
+            <>
+              <div className="tia-card" style={{ borderTop: `12px solid ${CORES.roxo}` }}>
+                <p className="tia-eyebrow">{t.dado.minutos} minutos</p>
+                <h2 className="tia-h1">{t.dado.titulo}</h2>
+                <ul className="tia-list">{t.dado.passos.map((p, i) => <li key={i}>{p}</li>)}</ul>
+                <Cronometro minutos={t.dado.minutos} />
+              </div>
+              <button className="tia-btn" style={{ marginTop: 20, background: CORES.roxo }} onClick={() => setPasso(passo + 1)}>
+                Rodada concluída
+              </button>
+            </>
+          )}
+
+          {t.tipo === "fecho" && (
+            <>
+              <div className="tia-card" style={{ background: CORES.roxo, color: "#fff" }}>
+                <p className="tia-eyebrow" style={{ color: "#E4D8FF" }}>Veredito</p>
+                <h2 className="tia-h1" style={{ color: "#fff" }}>{DESAFIO.fecho}</h2>
+              </div>
+              <p className="tia-eyebrow" style={{ marginTop: 22 }}>Guarde aqui o prompt campeão</p>
+              <textarea
+                className="tia-area"
+                value={prog.notas.campeao || ""}
+                placeholder="Cole aqui o prompt que ganhou o duelo"
+                onChange={(e) => setNota("campeao", e.target.value)}
+              />
+              <button
+                className="tia-btn"
+                style={{ marginTop: 16, background: CORES.roxo }}
+                onClick={() => {
+                  if (!prog.desafio) salvar({ ...prog, desafio: true, xp: prog.xp + 80 });
+                  sair();
+                }}
+              >
+                {ultimo ? "Concluir desafio e abrir a trilha" : "Continuar"}
+              </button>
+            </>
+          )}
+        </div>
+        <Nav aba={aba} setAba={(a) => { sair(); setAba(a); }} />
+      </div>
+    );
+  }
+
+  /* ---------- aula ---------- */
+  if (tela && tela.tipo === "aula") {
+    const aula = AULAS.find((a) => a.id === tela.id);
+    const cor = CORES[aula.cor];
+
+    if (profMode) {
+      const pr = aula.professor;
+      return (
+        <div className="tia-root">
+          <style>{CSS}</style>
+          <Header xp={prog.xp} nivel={nivel} pct={pct} prof nome={prog.nome} onProf={() => setProfMode(false)} />
+          <div className="tia-wrap" style={{ paddingTop: 16 }}>
+            <button className="tia-back" onClick={sair}>← Voltar</button>
+            <div className="tia-card tia-prof" style={{ marginTop: 10 }}>
+              <span className="tia-pill" style={{ background: cor, color: "#fff" }}>Aula {aula.id}</span>
+              <h2 className="tia-h1" style={{ marginTop: 12 }}>{aula.titulo}</h2>
+              <h4>Objetivo</h4>
+              <p className="tia-p" style={{ fontSize: 15 }}>{pr.objetivo}</p>
+              <h4>Ritmo sugerido</h4>
+              <ul>{pr.ritmo.map((r, i) => <li key={i}>{r}</li>)}</ul>
+              <h4>Se ele travar</h4>
+              <ul>{pr.seTravar.map((r, i) => <li key={i}>{r}</li>)}</ul>
+              <h4>Perguntas para provocar</h4>
+              <ul>{pr.perguntas.map((r, i) => <li key={i}>{r}</li>)}</ul>
+              {pr.nota && <div className="tia-regra" style={{ marginTop: 18 }}>{pr.nota}</div>}
+            </div>
+          </div>
+          <Nav aba={aba} setAba={(a) => { sair(); setAba(a); }} />
+        </div>
+      );
+    }
+
+    const passos = [
+      { tipo: "sabia" },
+      ...aula.conceitos.map((c) => ({ tipo: "conceito", dado: c })),
+      { tipo: "pratica", dado: aula.pratica },
+      ...aula.quiz.map((q) => ({ tipo: "quiz", dado: q })),
+      { tipo: "missao", dado: aula.missao },
+    ];
+    const atual = passos[passo];
+    const ultimo = passo === passos.length - 1;
+
+    const avancar = () => {
+      if (ultimo) {
+        const ganho = 60 + acertos * 10;
+        const feitas = prog.feitas.includes(aula.id) ? prog.feitas : [...prog.feitas, aula.id];
+        salvar({ ...prog, xp: prog.xp + ganho, feitas });
+        sair();
+      } else {
+        setResp(null);
+        setPasso(passo + 1);
+      }
+    };
+
+    return (
+      <div className="tia-root">
+        <style>{CSS}</style>
+        <Header xp={prog.xp} nivel={nivel} pct={pct} prof={false} nome={prog.nome} onProf={() => setProfMode(true)} />
+        <div className="tia-wrap" style={{ paddingTop: 14 }}>
+          <button className="tia-back" onClick={sair}>← Sair da aula</button>
+          <div className="tia-steps" style={{ marginBottom: 18 }}>
+            {passos.map((_, i) => <i key={i} className={i <= passo ? "on" : ""} />)}
+          </div>
+
+          {atual.tipo === "sabia" && (
+            <>
+              <h2 className="tia-h1" style={{ marginBottom: 20 }}>
+                Você sabia?
+              </h2>
+              {aula.vocesabia.map((v, i) => (
+                <div className="tia-sabia" key={i}>
+                  <span className="marca">Fato {i + 1}</span>
+                  <p>{v.fato}</p>
+                  <small>{v.porque}</small>
+                </div>
+              ))}
+              <button className="tia-btn" style={{ marginTop: 16, background: cor }} onClick={avancar}>
+                Agora me explica direito
+              </button>
+            </>
+          )}
+
+          {atual.tipo === "conceito" && (
+            <>
+              <div className="tia-card" style={{ borderTop: `12px solid ${cor}` }}>
+                <p className="tia-eyebrow">
+                  Aula {aula.id} · ideia {passo} de {aula.conceitos.length}
+                </p>
+                <h2 className="tia-h1">{atual.dado.titulo}</h2>
+                <p className="tia-p">{atual.dado.texto}</p>
+                {atual.dado.lista && (
+                  <ul className="tia-list">{atual.dado.lista.map((l, i) => <li key={i}>{l}</li>)}</ul>
+                )}
+                {atual.dado.codigo && <div className="tia-code">{atual.dado.codigo}</div>}
+                {atual.dado.regra && <div className="tia-regra">{atual.dado.regra}</div>}
+              </div>
+              <button className="tia-btn" style={{ marginTop: 20, background: cor }} onClick={avancar}>
+                Entendi, continuar
+              </button>
+            </>
+          )}
+
+          {atual.tipo === "pratica" && (
+            <>
+              <div className="tia-card" style={{ borderTop: `12px solid ${cor}` }}>
+                <p className="tia-eyebrow">Mão na massa</p>
+                <h2 className="tia-h1">{atual.dado.titulo}</h2>
+                <ul className="tia-list">{atual.dado.passos.map((p, i) => <li key={i}>{p}</li>)}</ul>
+                <div className="tia-regra">{atual.dado.dica}</div>
+              </div>
+              <button className="tia-btn" style={{ marginTop: 20, background: cor }} onClick={avancar}>
+                Terminei a prática
+              </button>
+            </>
+          )}
+
+          {atual.tipo === "quiz" && (
+            <>
+              <div className="tia-card" style={{ borderTop: `12px solid ${cor}` }}>
+                <p className="tia-eyebrow">Checagem rápida</p>
+                <h2 className="tia-h1" style={{ fontSize: 23 }}>{atual.dado.pergunta}</h2>
+              </div>
+              <div style={{ marginTop: 18 }}>
+                {atual.dado.opcoes.map((o, i) => {
+                  let cls = "tia-opt";
+                  if (resp !== null) {
+                    if (i === atual.dado.correta) cls += " ok";
+                    else if (i === resp) cls += " no";
+                    else cls += " dim";
+                  }
+                  return (
+                    <button
+                      key={i}
+                      className={cls}
+                      disabled={resp !== null}
+                      onClick={() => {
+                        setResp(i);
+                        if (i === atual.dado.correta) setAcertos(acertos + 1);
+                      }}
+                    >
+                      {o}
+                    </button>
+                  );
+                })}
+              </div>
+              {resp !== null && (
+                <>
+                  <div className="tia-feedback">
+                    <b>{resp === atual.dado.correta ? "Isso aí." : "Quase."}</b>
+                    {atual.dado.explicacao}
+                  </div>
+                  <button className="tia-btn" style={{ marginTop: 16, background: cor }} onClick={avancar}>
+                    Continuar
+                  </button>
+                </>
+              )}
+            </>
+          )}
+
+          {atual.tipo === "missao" && (
+            <>
+              <div className="tia-card" style={{ borderTop: `12px solid ${cor}`, marginBottom: 18 }}>
+                <p className="tia-eyebrow">Missão de casa</p>
+                <h2 className="tia-h1">{atual.dado.titulo}</h2>
+                <p className="tia-p" style={{ fontSize: 15, color: "#5A5182" }}>{atual.dado.entrega}</p>
+              </div>
+              {atual.dado.itens.map((it, i) => {
+                const id = `${aula.id}-${i}`;
+                const on = !!prog.missoes[id];
+                return (
+                  <button key={id} className="tia-check" onClick={() => toggleMissao(id)}>
+                    <span className={"tia-box" + (on ? " on" : "")}>{on ? "✓" : ""}</span>
+                    <span style={{ textDecoration: on ? "line-through" : "none", opacity: on ? 0.6 : 1 }}>{it}</span>
+                  </button>
+                );
+              })}
+              <button className="tia-btn" style={{ marginTop: 14, background: cor }} onClick={avancar}>
+                Concluir aula {aula.id}
+              </button>
+              <p style={{ textAlign: "center", fontSize: 13, color: "#5A5182", marginTop: 12, fontWeight: 600 }}>
+                Você acertou {acertos} de {aula.quiz.length} no quiz
+              </p>
+            </>
+          )}
+        </div>
+        <Nav aba={aba} setAba={(a) => { sair(); setAba(a); }} />
+      </div>
+    );
+  }
+
+  /* ---------- certificado ---------- */
+  if (tela && tela.tipo === "certificado") {
+    return (
+      <div className="tia-root">
+        <style>{CSS}</style>
+        <Header xp={prog.xp} nivel={nivel} pct={pct} prof={false} nome={prog.nome} onProf={() => setProfMode(!profMode)} />
+        <div className="tia-wrap" style={{ paddingTop: 16 }}>
+          <button className="tia-back" onClick={sair}>← Voltar</button>
+          <div className="tia-cert" style={{ marginTop: 10 }}>
+            <div className="selo">⚡</div>
+            <p className="tia-eyebrow">Trilha IA · concluída</p>
+            <h2 className="tia-display" style={{ fontSize: 30, margin: "6px 0 14px" }}>{prog.nome}</h2>
+            <p className="tia-p" style={{ fontSize: 15 }}>
+              Concluiu as 4 aulas, publicou um site, construiu uma ferramenta com Claude Code e entregou trabalho para uma
+              pessoa real.
+            </p>
+            <p style={{ marginTop: 16, fontWeight: 700, fontSize: 14 }}>{prog.xp} XP · nível {nivel}</p>
+            <p style={{ marginTop: 4, fontSize: 13, color: "#5A5182", fontWeight: 600 }}>
+              {new Date().toLocaleDateString("pt-PT")}
+            </p>
+          </div>
+          <div className="tia-card" style={{ marginTop: 20 }}>
+            <p className="tia-eyebrow">E agora</p>
+            <ul className="tia-list">
+              <li>Um projeto novo por mês, sempre publicado</li>
+              <li>Um cliente novo por trimestre, sempre com combinado escrito</li>
+              <li>Guarde tudo. Portfólio é o seu diploma</li>
+            </ul>
+          </div>
+          <button className="tia-btn" style={{ marginTop: 18, background: CORES.sol }} onClick={() => window.print()}>
+            Imprimir certificado
+          </button>
+        </div>
+        <Nav aba={aba} setAba={(a) => { sair(); setAba(a); }} />
+      </div>
+    );
+  }
+
+  /* ---------- glossário ---------- */
+  if (aba === "glossario") {
+    return (
+      <div className="tia-root">
+        <style>{CSS}</style>
+        <Header xp={prog.xp} nivel={nivel} pct={pct} prof={false} nome={prog.nome} onProf={() => setProfMode(!profMode)} />
+        <div className="tia-wrap" style={{ paddingTop: 20 }}>
+          <h2 className="tia-h1">Glossário</h2>
+          <p className="tia-p" style={{ fontSize: 15, color: "#5A5182", marginBottom: 18 }}>
+            Toda palavra difícil que aparecer nas aulas está aqui, em português de gente.
+          </p>
+          {GLOSSARIO.map((g) => (
+            <div className="tia-glos" key={g.t}>
+              <h4>{g.t}</h4>
+              <p>{g.d}</p>
+            </div>
+          ))}
+        </div>
+        <Nav aba={aba} setAba={setAba} />
+      </div>
+    );
+  }
+
+  /* ---------- caderno ---------- */
+  if (aba === "caderno") {
+    return (
+      <div className="tia-root">
+        <style>{CSS}</style>
+        <Header xp={prog.xp} nivel={nivel} pct={pct} prof={false} nome={prog.nome} onProf={() => setProfMode(!profMode)} />
+        <div className="tia-wrap" style={{ paddingTop: 20 }}>
+          <h2 className="tia-h1">Caderno</h2>
+          <p className="tia-p" style={{ fontSize: 15, color: "#5A5182", marginBottom: 18 }}>
+            Fica salvo neste aparelho. Escreva o que aprendeu, os links do que publicou e os erros que consertou.
+          </p>
+          <p className="tia-eyebrow">Prompt campeão do duelo</p>
+          <textarea
+            className="tia-area"
+            style={{ minHeight: 110, marginBottom: 22 }}
+            value={prog.notas.campeao || ""}
+            placeholder="Ainda vazio"
+            onChange={(e) => setNota("campeao", e.target.value)}
+          />
+          {AULAS.map((a) => (
+            <div key={a.id} style={{ marginBottom: 22 }}>
+              <p className="tia-eyebrow">Aula {a.id} · {a.titulo}</p>
+              <textarea
+                className="tia-area"
+                style={{ minHeight: 110 }}
+                value={prog.notas[a.id] || ""}
+                placeholder="O que ficou desta aula, links, erros, ideias"
+                onChange={(e) => setNota(a.id, e.target.value)}
+              />
+            </div>
+          ))}
+        </div>
+        <Nav aba={aba} setAba={setAba} />
+      </div>
+    );
+  }
+
+  /* ---------- trilha ---------- */
+  return (
+    <div className="tia-root">
+      <style>{CSS}</style>
+      <Header xp={prog.xp} nivel={nivel} pct={pct} prof={profMode} nome={prog.nome} onProf={() => setProfMode(!profMode)} />
+      <div className="tia-wrap" style={{ paddingTop: 20 }}>
+        <div className="tia-card" style={{ marginBottom: 24, background: "#181235", color: "#fff" }}>
+          <p className="tia-eyebrow" style={{ color: "#B7AFD6" }}>Olá, {prog.nome}</p>
+          <h1 className="tia-h1" style={{ color: "#fff", marginBottom: 8 }}>
+            {tudoFeito ? "Trilha completa. Agora é repetir e cobrar." : "Cada etapa abre a próxima."}
+          </h1>
+          <p className="tia-p" style={{ color: "#CFC7F0", fontSize: 15 }}>
+            {tudoFeito ? "Um projeto por mês, um cliente por trimestre." : "Comece pelo duelo. A teoria vem depois."}
+          </p>
+        </div>
+
+        <button className="tia-node" onClick={() => { setTela({ tipo: "desafio" }); setPasso(0); }}>
+          <span className="tia-disc" style={{ background: CORES.roxo }}>{prog.desafio ? "✓" : "⚔"}</span>
+          <span className="tia-nodeinfo">
+            <h3>{DESAFIO.titulo}</h3>
+            <p>{DESAFIO.subtitulo}</p>
+          </span>
+        </button>
+
+        {AULAS.map((a, i) => {
+          const feita = prog.feitas.includes(a.id);
+          const liberada = i === 0 ? prog.desafio : prog.feitas.includes(AULAS[i - 1].id);
+          return (
+            <div key={a.id}>
+              <div className="tia-link" />
+              <button
+                className="tia-node"
+                disabled={!liberada}
+                onClick={() => { setTela({ tipo: "aula", id: a.id }); setPasso(0); setResp(null); setAcertos(0); }}
+                style={{ marginLeft: i % 2 === 0 ? 26 : 0 }}
+              >
+                <span className="tia-disc" style={liberada ? { background: CORES[a.cor] } : undefined}>
+                  {!liberada ? "🔒" : feita ? "✓" : a.id}
+                </span>
+                <span className="tia-nodeinfo">
+                  <h3>{a.titulo}</h3>
+                  <p>{liberada ? a.subtitulo : i === 0 ? "Faça o duelo primeiro" : "Termine a aula anterior"}</p>
+                </span>
+              </button>
+            </div>
+          );
+        })}
+
+        <div className="tia-link" />
+        <button className="tia-node" disabled={!tudoFeito} onClick={() => setTela({ tipo: "certificado" })}>
+          <span className="tia-disc" style={tudoFeito ? { background: CORES.sol } : undefined}>
+            {tudoFeito ? "★" : "🔒"}
+          </span>
+          <span className="tia-nodeinfo">
+            <h3>Certificado</h3>
+            <p>{tudoFeito ? "Conquistado. Abra e imprima" : "Termine as 4 aulas"}</p>
+          </span>
+        </button>
+
+        {profMode && (
+          <div className="tia-card tia-prof" style={{ marginTop: 28 }}>
+            <p className="tia-eyebrow">Modo professor</p>
+            <h4>Antes do dia 1</h4>
+            <ul>
+              <li>Contas e instalação ficam com você. Claude Code é para maiores de 18, então a sessão roda na sua conta e com você presente.</li>
+              <li>ChatGPT nessa idade pede autorização dos pais. Alinhe com a família antes de começar.</li>
+              <li>Comece pelo duelo, não pela teoria. Os primeiros 5 minutos decidem o resto.</li>
+            </ul>
+            <h4>Regra de ouro</h4>
+            <ul>
+              <li>Não resolva por ele. Devolva a pergunta: o que a mensagem está dizendo?</li>
+              <li>Toda aula termina com algo funcionando, mesmo que feio.</li>
+            </ul>
+            <button
+              className="tia-btn tia-btn-sm"
+              style={{ marginTop: 16 }}
+              onClick={() => salvar({ nome: prog.nome, xp: 0, feitas: [], desafio: false, missoes: {}, notas: {} })}
+            >
+              Recomeçar trilha
+            </button>
+          </div>
+        )}
+      </div>
+      <Nav aba={aba} setAba={setAba} />
+    </div>
+  );
+}
+
+
+ReactDOM.createRoot(document.getElementById("root")).render(<TrilhaIA />);
+</script>
+</body>
+</html>
